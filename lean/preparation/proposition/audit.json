@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the factorials and the power of four are all one, so the zeroth moment is one. Every odd index has zero moment.",
+      "clause": "hermite-moments",
+      "conclusion": "The exact Hermite moments are assigned at every degree, reproducing the opening of Section Four on printed page four.",
+      "definitions": "The even branch is the factorial of the index divided by four raised to half the index times the factorial of half the index. The other branch is zero.",
+      "dependencies": "Only natural parity, natural factorial, natural division by two on even indices, and real arithmetic are required for these moment values.",
+      "hypotheses": "The normalized Hermite functional is fixed over the real polynomial space. Its specified moments are definitions and impose no unproved hypothesis on the quantified polynomials.",
+      "nonvacuity": "All denominators at even indices are positive real numbers, including the zeroth moment denominator. The sequence is defined at each natural index.",
+      "quantifiers": "The natural-number moment index ranges over every nonnegative degree. Every such index is either twice a natural number or an odd index.",
+      "scope_and_credit": "The convention is the normalized Hermite functional in Chammam Section Four, attributed in the source to Sfaxi and Marcellán.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Its constant coefficient is one and every odd coefficient is zero. The ordinary series has no extra division of coefficients by factorials.",
+      "clause": "ordinary-moment-series",
+      "conclusion": "Each coefficient at its given degree is the Hermite moment of that degree, so the series realizes the source definition of the ordinary generating series.",
+      "definitions": "PowerSeries.mk applied to the Hermite moment sequence constructs the ordinary formal power series of raw moments, exactly as in Lemma Two dot One.",
+      "dependencies": "The source uses the bijection between the real polynomial dual and real formal moment series on printed page two. The corresponding Lean constructor is PowerSeries.mk.",
+      "hypotheses": "The coefficient field is the reals and the series is formal. No radius of convergence or analytic convergence assumption is needed.",
+      "nonvacuity": "The coefficient sequence gives an actual formal series in the real power series ring even if it has no positive analytic radius of convergence.",
+      "quantifiers": "All natural-number coefficient positions are included in the single formal power series, with the moment sequence as its coefficient function.",
+      "scope_and_credit": "The moment-series framework is stated at the beginning of Section Two and supports the Cauchy exponential identity in Chammam Lemma Two dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is the real exponential of one since the substituted series has zero constant coefficient. This agrees with the explicit zeroth moment on printed page five.",
+      "clause": "cauchy-exponential",
+      "conclusion": "The scalar multiple of the substituted formal exponential defines the ordinary moment series of the actual Cauchy exponential, as in Lemma Two dot One.",
+      "definitions": "The exponential of the ordinary moment series equals the real exponential of one multiplied by the formal exponential composed with the series minus one.",
+      "dependencies": "The expression uses the real exponential, the formal power series exponential, substitution and scalar multiplication. The mathematical identity is supplied by Lemma Two dot One and its recurrence.",
+      "hypotheses": "The Hermite series has constant coefficient one. Consequently the series minus one has constant coefficient zero, the needed condition for formal substitution.",
+      "nonvacuity": "Formal composition is meaningful because the inner series has vanishing constant coefficient, and the real exponential of one is a well-defined positive scalar.",
+      "quantifiers": "The formal exponential sums all nonnegative powers, and each coefficient is determined by finitely many terms after removal of the constant term.",
+      "scope_and_credit": "Chammam discusses this framework and the nonnormalized exponential on pages two and five, with credit to the Cauchy exponential work of Marcellán and Sfaxi.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant monomial is included and receives the exponential of one. The zero polynomial receives zero by linearity of the constructed functional.",
+      "clause": "linear-functional",
+      "conclusion": "The value of the exponential functional on any monomial is the coefficient of its degree in the exponential series. Real linearity supplies its values on all polynomials.",
+      "definitions": "The real monomial basis determines the linear functional uniquely from the coefficients of the Cauchy exponential series via the basis constructor.",
+      "dependencies": "The standard monomial basis of the real polynomial space and PowerSeries.coeff implement the dual to formal moment series correspondence on printed page two.",
+      "hypotheses": "Real polynomials have finite monomial expansions. Their coefficients and the moments are real, so linear extension from the monomial basis is defined.",
+      "nonvacuity": "The monomials are a basis, giving a uniquely specified functional for the exact moments rather than an arbitrary functional satisfying additional conditions.",
+      "quantifiers": "Every nonnegative degree supplies a coefficient, and the resulting real-linear map has the entire space of real polynomials as domain.",
+      "scope_and_credit": "This is the real-linear functional in Chammam Question Seven dot Three, using the formal moment-series definition from Lemma Two dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial is excluded exactly because its square has zero value. Nonzero constant polynomials are included, and the quantifier includes every higher degree.",
+      "clause": "strict-positive-definiteness",
+      "conclusion": "The final implication asserts strict positivity of the square evaluation for every nonzero polynomial. This is the affirmative proposition asked by Question Seven dot Three.",
+      "definitions": "The fixed exponential functional has the moments defined by the preceding clauses. Positive-definiteness requires its value on each nonzero polynomial square to be strictly positive.",
+      "dependencies": "The source distinguishes positivity and positive-definiteness by nonzero squares that vanish in Section Six. Its finite Hankel determinant observations on page nine are contextual evidence.",
+      "hypotheses": "The Hermite normalization and exponential construction are built into the target. The statement makes no assumption of positivity and imposes no maximum degree.",
+      "nonvacuity": "For instance the constant one polynomial belongs to the quantified domain and is nonzero. The statement also includes arbitrary nonconstant real polynomials.",
+      "quantifiers": "The universal quantifier covers every real polynomial of arbitrary finite degree. The sole antecedent on the polynomial is that it is nonzero.",
+      "scope_and_credit": "Wathek Chammam poses this independent open question on printed page nine and restates its open status on page five. Question Seven dot Five has a separate equality-classification result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "612807575836414f097882b399e1bea8f62506caa6ec700bd261f635323ff66b",
+  "repository": "lean4human/L4H-20261211-082643-CC0B-HermiteCauchyExponentialPositiveDefiniteness",
+  "reviewer_operation": "site-review-YLqLezSBW_RhVINrgd50nVkEmD8ncfF0FpHThDJfxds",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question is independently identified in Chammam arXiv 2611.33244v1, printed page nine, and its explicit open status on page five. The entire requested strict-positivity proposition is represented by the five exact frozen manuscript and Lean clauses. Section Four supplies the moments and Lemma Two dot One supplies the ordinary moment-series identity. Section Six distinguishes strict positivity on nonzero squares from mere nonnegativity. The actual bilingual publication strings and frozen manuscript preserve all these definitions and the universal implication. The finite reported Hankel computations are context, and they do not limit the proposition. The fixed team result addresses attainment in Question Seven dot Five and is outside the solution scope of this target.",
+  "source_digest": "741da6f8d47bb044a38c19fc4aff91ef3c3d1bdea19809a36d1a60c8329bde82",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All functionals are real-linear on the space of real polynomials. The functional $H$ is uniquely specified by\n$$\nH(x^{2k})=\\frac{(2k)!}{4^k k!},\\qquad H(x^{2k+1})=0\\qquad(k\\in\\mathbb{Z}_{\\ge0}).\n$$\nIn particular, $H(1)=1$.",
+      "id": "hermite-moments",
+      "lean_fragment": "let hermiteMoment : ℕ → ℝ := fun n =>\n    if n % 2 = 0 then\n      (Nat.factorial n : ℝ) /\n        ((4 : ℝ) ^ (n / 2) * (Nat.factorial (n / 2) : ℝ))\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the ordinary formal moment series\n$$\nG_H(t)=\\sum_{n=0}^{\\infty}H(x^n)t^n\\in\\mathbb{R}[[t]].\n$$",
+      "id": "ordinary-moment-series",
+      "lean_fragment": "let hermiteSeries : PowerSeries ℝ := PowerSeries.mk hermiteMoment",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By the Cauchy exponential identity, the real-linear functional $E$ has moment series $G_E(t)=\\exp(G_H(t))$. Explicitly, the formal series with zero constant term in the exponential is $G_H(t)-1$, so\n$$\nG_E(t)=e\\sum_{j=0}^{\\infty}\\frac{(G_H(t)-1)^j}{j!},\\qquad\nE(x^n)=[t^n]G_E(t)\\quad(n\\ge0).\n$$\nHere $e=\\exp(1)$, and $E(1)=e$.",
+      "id": "cauchy-exponential",
+      "lean_fragment": "let expSeries : PowerSeries ℝ :=\n    Real.exp 1 • (PowerSeries.exp ℝ).subst (hermiteSeries - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E(x^n)=[t^n]G_E(t)\\quad(n\\ge0).\n$$\nHere $e=\\exp(1)$, and $E(1)=e$. These moments determine $E$ on all real polynomials by linearity.",
+      "id": "linear-functional",
+      "lean_fragment": "let expHermite : Polynomial ℝ →ₗ[ℝ] ℝ :=\n    (Polynomial.basisMonomials ℝ).constr ℝ\n      (fun n => PowerSeries.coeff n expSeries)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H$ be the normalized Hermite functional on $\\mathbb{R}[x]$ and let $E=e^H$ be its Cauchy exponential, as defined below. Chammam asks whether $E$ is positive-definite, that is, whether\n$$\n\\forall p\\in\\mathbb{R}[x],\\quad p\\ne0\\implies E(p^2)>0.\n$$\nThe paper reports positive Hankel determinants through order 21. The question asks for strict positivity on polynomial squares of every degree.",
+      "id": "strict-positive-definiteness",
+      "lean_fragment": "∀ p : Polynomial ℝ, p ≠ 0 → 0 < expHermite (p ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b60221f93b8b78d2dcdee16e2b7697099fa20f10",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition captures that affirmative question over the entire real polynomial space. Ordinary formal moment coefficients define the Hermite functional and its Cauchy exponential, including the unnormalized exponential constant moment.",
+      "credit": "Wathek Chammam poses Question Seven dot Three in his November 2026 preprint. His account credits F. Marcellán and R. Sfaxi for the Cauchy exponential framework and R. Sfaxi for the positivity index. Chammam explains why the earlier Hermite-case argument is insufficient.",
+      "motivation": "Chammam asks whether the Cauchy exponential of the normalized Hermite functional is positive-definite. The paper reports positive Hankel determinants through order twenty-one, leaving strict positivity on squares of every nonzero real polynomial as the question.",
+      "statement": "Let $H$ be the normalized Hermite functional on $\\mathbb{R}[x]$ and let $E=e^H$ be its Cauchy exponential, as defined below. Chammam asks whether $E$ is positive-definite, that is, whether\n$$\n\\forall p\\in\\mathbb{R}[x],\\quad p\\ne0\\implies E(p^2)>0.\n$$\nThe paper reports positive Hankel determinants through order 21. The question asks for strict positivity on polynomial squares of every degree.",
+      "title": "Is the Cauchy exponential of the Hermite functional positive-definite?"
+    },
+    "zh": {
+      "contribution": "登记命题完整形式化了这一肯定方向的提问，覆盖所有实多项式。用普通形式矩级数定义 Hermite 泛函及其 Cauchy 指数，并保留未归一化指数泛函的真实零阶矩。",
+      "credit": "Wathek Chammam 在二零二六年十一月预印本的第七节问题七点三提出此问。按其原文，Cauchy 指数理论归功于 F. Marcellán 与 R. Sfaxi，正性指数归功于 R. Sfaxi。Chammam 说明了早期 Hermite 情形的论证为何不足以推出此处正定性。",
+      "motivation": "Chammam 询问归一化 Hermite 泛函的 Cauchy 指数是否正定。论文报告截至二十一阶的 Hankel 行列式为正，任意次数的非零实多项式平方能否取得严格正值仍是原问题。",
+      "statement": "设 $H$ 是 $\\mathbb{R}[x]$ 上的归一化 Hermite 泛函，$E=e^H$ 是其 Cauchy 指数，定义如下。Chammam 问 $E$ 是否正定，即下述命题是否成立：\n$$\n\\forall p\\in\\mathbb{R}[x],\\quad p\\ne0\\implies E(p^2)>0.\n$$\n原文报告直到 21 阶的 Hankel 行列式均为正。本问题要求任意次数的非零多项式的平方均具有严格正的泛函值。",
+      "title": "Hermite 泛函的 Cauchy 指数是否正定？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-082643-CC0B-HermiteCauchyExponentialPositiveDefiniteness",
+  "review_scope": {
+    "boundary_cases": "The Hermite constant moment is one and the exponential constant moment is the real exponential of one. The zero polynomial is excluded, while all nonzero constants and higher-degree polynomials are included.",
+    "correspondence": {
+      "conclusion": "Strictly positive square evaluation is required for each nonzero real polynomial of any degree, which is the affirmative proposition of the original yes-or-no question.",
+      "correspondence": "The five anchored clauses cover the Hermite moments, ordinary series, actual exponential, monomial-basis linear extension, and the universal strict positivity implication.",
+      "definitions": "Printed page four specifies the normalized Hermite moments, printed page two gives the ordinary moment-series bijection and the Cauchy exponential identity, and printed page five specifies the nonnormalized constant moment.",
+      "hypotheses": "The domain is the real polynomial space. The Hermite moment sequence fixes its normalization, and the formal exponential specifies the one functional whose positive-definiteness is asked.",
+      "reviewer": "site-review-YLqLezSBW_RhVINrgd50nVkEmD8ncfF0FpHThDJfxds",
+      "scope": "Only Question Seven dot Three is registered. The separate questions on real Cauchy powers, positivity sets, the exact positivity index, and attainment of bounds remain distinct.",
+      "source_statement": "Question Seven dot Three on printed page nine directly asks whether the Cauchy exponential of the Hermite functional is positive-definite. The open status also appears in Subsection Four of Section Four."
+    },
+    "dependencies": "All target definitions are expressed using Mathlib polynomial and formal power series constructions. The paper supplies the mathematical definitions. Formal elaboration and target admission are assigned to server and CI.",
+    "domains": "Natural-number moment indices include zero and all parity cases. Real polynomial coefficients and real functional values preserve the algebraic dual domain of the source.",
+    "nonvacuity": "The explicit moments define a real-linear functional on the real monomial basis. The universal polynomial domain contains one and every nonzero monomial, so the positivity implication has genuine instances.",
+    "preparer": "site-publication-b60221f93b8b78d2dcdee16e2b7697099fa20f10",
+    "reviewer": "site-review-YLqLezSBW_RhVINrgd50nVkEmD8ncfF0FpHThDJfxds",
+    "source_sha256": "741da6f8d47bb044a38c19fc4aff91ef3c3d1bdea19809a36d1a60c8329bde82",
+    "target_digest": "908aad71c34cf2058d589d62fb64b8164c11d3d23537c6ac690298d2acc9e1fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wathek Chammam"
+    ],
+    "locator": "Question Seven dot Three in Section Seven, printed page nine.",
+    "path": "README.md",
+    "prior_credit": "Wathek Chammam explicitly poses this question in his 2026 preprint after discussing the earlier Hermite-case argument of R. Sfaxi and F. Marcellán. As Chammam explains on printed page five, that earlier argument cannot establish positive-definiteness of the Cauchy exponential of the Hermite functional. The Cauchy exponential framework is due to F. Marcellán and R. Sfaxi, with the positivity index due to R. Sfaxi, as cited in the preprint. Historical priority beyond those cited accounts has not been independently established.",
+    "revision": "b60221f93b8b78d2dcdee16e2b7697099fa20f10",
+    "sha256": "741da6f8d47bb044a38c19fc4aff91ef3c3d1bdea19809a36d1a60c8329bde82"
+  },
+  "source_digest": "741da6f8d47bb044a38c19fc4aff91ef3c3d1bdea19809a36d1a60c8329bde82",
+  "sources": {
+    "README.md": {
+      "sha256": "741da6f8d47bb044a38c19fc4aff91ef3c3d1bdea19809a36d1a60c8329bde82"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hermiteMoment : ℕ → ℝ := fun n =>\n    if n % 2 = 0 then\n      (Nat.factorial n : ℝ) /\n        ((4 : ℝ) ^ (n / 2) * (Nat.factorial (n / 2) : ℝ))\n    else 0\n  let hermiteSeries : PowerSeries ℝ := PowerSeries.mk hermiteMoment\n  let expSeries : PowerSeries ℝ :=\n    Real.exp 1 • (PowerSeries.exp ℝ).subst (hermiteSeries - 1)\n  let expHermite : Polynomial ℝ →ₗ[ℝ] ℝ :=\n    (Polynomial.basisMonomials ℝ).constr ℝ\n      (fun n => PowerSeries.coeff n expSeries)\n  ∀ p : Polynomial ℝ, p ≠ 0 → 0 < expHermite (p ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "908aad71c34cf2058d589d62fb64b8164c11d3d23537c6ac690298d2acc9e1fe"
+  },
+  "target_id": "proposition"
+}
