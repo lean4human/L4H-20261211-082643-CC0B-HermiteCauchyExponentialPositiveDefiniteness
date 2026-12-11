@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-082643-CC0B-HermiteCauchyExponentialPositiveDefiniteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H$ be the normalized Hermite functional on $\\mathbb{R}[x]$ and let $E=e^H$ be its Cauchy exponential, as defined below. Chammam asks whether $E$ is positive-definite, that is, whether\n$$\n\\forall p\\in\\mathbb{R}[x],\\quad p\\ne0\\implies E(p^2)>0.\n$$\nThe paper reports positive Hankel determinants through order 21. The question asks for strict positivity on polynomial squares of every degree.",
+          "title": "Is the Cauchy exponential of the Hermite functional positive-definite?",
+          "value": "Determining strict positivity for the Cauchy exponential of the normalized Hermite functional would settle the specific infinite family of positivity conditions left open after the correction of the earlier Hermite-case argument. The source reports a finite range of positive Hankel determinants."
+        },
+        "zh": {
+          "statement": "设 $H$ 是 $\\mathbb{R}[x]$ 上的归一化 Hermite 泛函，$E=e^H$ 是其 Cauchy 指数，定义如下。Chammam 问 $E$ 是否正定，即下述命题是否成立：\n$$\n\\forall p\\in\\mathbb{R}[x],\\quad p\\ne0\\implies E(p^2)>0.\n$$\n原文报告直到 21 阶的 Hankel 行列式均为正。本问题要求任意次数的非零多项式的平方均具有严格正的泛函值。",
+          "title": "Hermite 泛函的 Cauchy 指数是否正定？",
+          "value": "确定归一化 Hermite 泛函的 Cauchy 指数是否正定，将解决早期 Hermite 情形论证被修正后留下的这一族无限多个严格正性条件。原文报告了有限阶 Hankel 行列式的正性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wathek Chammam"
+        ],
+        "locator": "Question Seven dot Three in Section Seven, printed page nine.",
+        "path": "README.md",
+        "prior_credit": "Wathek Chammam explicitly poses this question in his 2026 preprint after discussing the earlier Hermite-case argument of R. Sfaxi and F. Marcellán. As Chammam explains on printed page five, that earlier argument cannot establish positive-definiteness of the Cauchy exponential of the Hermite functional. The Cauchy exponential framework is due to F. Marcellán and R. Sfaxi, with the positivity index due to R. Sfaxi, as cited in the preprint. Historical priority beyond those cited accounts has not been independently established.",
+        "revision": "b60221f93b8b78d2dcdee16e2b7697099fa20f10",
+        "sha256": "741da6f8d47bb044a38c19fc4aff91ef3c3d1bdea19809a36d1a60c8329bde82"
+      },
+      "state": "preparing",
+      "target_digest": "908aad71c34cf2058d589d62fb64b8164c11d3d23537c6ac690298d2acc9e1fe"
+    }
+  }
 }
