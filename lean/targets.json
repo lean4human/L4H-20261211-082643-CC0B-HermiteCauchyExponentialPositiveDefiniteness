@@ -24,6 +24,30 @@
           "value": "确定归一化 Hermite 泛函的 Cauchy 指数是否正定，将解决早期 Hermite 情形论证被修正后留下的这一族无限多个严格正性条件。原文报告了有限阶 Hankel 行列式的正性。"
         }
       },
+      "review": {
+        "boundary_cases": "The Hermite constant moment is one and the exponential constant moment is the real exponential of one. The zero polynomial is excluded, while all nonzero constants and higher-degree polynomials are included.",
+        "correspondence": {
+          "conclusion": "Strictly positive square evaluation is required for each nonzero real polynomial of any degree, which is the affirmative proposition of the original yes-or-no question.",
+          "correspondence": "The five anchored clauses cover the Hermite moments, ordinary series, actual exponential, monomial-basis linear extension, and the universal strict positivity implication.",
+          "definitions": "Printed page four specifies the normalized Hermite moments, printed page two gives the ordinary moment-series bijection and the Cauchy exponential identity, and printed page five specifies the nonnormalized constant moment.",
+          "hypotheses": "The domain is the real polynomial space. The Hermite moment sequence fixes its normalization, and the formal exponential specifies the one functional whose positive-definiteness is asked.",
+          "reviewer": "site-review-YLqLezSBW_RhVINrgd50nVkEmD8ncfF0FpHThDJfxds",
+          "scope": "Only Question Seven dot Three is registered. The separate questions on real Cauchy powers, positivity sets, the exact positivity index, and attainment of bounds remain distinct.",
+          "source_statement": "Question Seven dot Three on printed page nine directly asks whether the Cauchy exponential of the Hermite functional is positive-definite. The open status also appears in Subsection Four of Section Four."
+        },
+        "dependencies": "All target definitions are expressed using Mathlib polynomial and formal power series constructions. The paper supplies the mathematical definitions. Formal elaboration and target admission are assigned to server and CI.",
+        "domains": "Natural-number moment indices include zero and all parity cases. Real polynomial coefficients and real functional values preserve the algebraic dual domain of the source.",
+        "evidence": {
+          "audit_sha256": "c942e539e696ab0c7c3e2b1343edb945ac1a1671d3373b22559c485269d27c51",
+          "owner_pull_request": 1,
+          "proposal_sha256": "612807575836414f097882b399e1bea8f62506caa6ec700bd261f635323ff66b"
+        },
+        "nonvacuity": "The explicit moments define a real-linear functional on the real monomial basis. The universal polynomial domain contains one and every nonzero monomial, so the positivity implication has genuine instances.",
+        "preparer": "site-publication-b60221f93b8b78d2dcdee16e2b7697099fa20f10",
+        "reviewer": "site-review-YLqLezSBW_RhVINrgd50nVkEmD8ncfF0FpHThDJfxds",
+        "source_sha256": "741da6f8d47bb044a38c19fc4aff91ef3c3d1bdea19809a36d1a60c8329bde82",
+        "target_digest": "908aad71c34cf2058d589d62fb64b8164c11d3d23537c6ac690298d2acc9e1fe"
+      },
       "source": {
         "authors": [
           "Wathek Chammam"
@@ -34,7 +58,7 @@
         "revision": "b60221f93b8b78d2dcdee16e2b7697099fa20f10",
         "sha256": "741da6f8d47bb044a38c19fc4aff91ef3c3d1bdea19809a36d1a60c8329bde82"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "908aad71c34cf2058d589d62fb64b8164c11d3d23537c6ac690298d2acc9e1fe"
     }
   }
